@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+package-lock.json
+
+# os
+.DS_Store
+Thumbs.db
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# local vaults & test data
+/tmp-vault/
+*.local.md
+
+# logs
+*.log
+npm-debug.log*

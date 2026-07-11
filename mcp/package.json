@@ -1,0 +1,21 @@
+{
+  "name": "engram-mcp",
+  "version": "1.0.0",
+  "description": "MCP server exposing an Engram Markdown memory vault as live tools.",
+  "type": "module",
+  "bin": {
+    "engram-mcp": "src/index.mjs"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node test/run.mjs",
+    "reindex": "node src/index.mjs --reindex"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "src"
+  ],
+  "license": "MIT"
+}

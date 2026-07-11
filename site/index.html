@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engram — persistent memory for AI agents</title>
+  <meta name="description" content="Give your AI a memory you can read. Typed Markdown vault + a live MCP server. No vector database, no lock-in, MIT-licensed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="brand-glyph">◈</span> engram
+    </a>
+    <nav class="nav-links">
+      <a href="#suite">suite</a>
+      <a href="#how">how</a>
+      <a href="#start">start</a>
+      <a class="nav-cta" href="https://github.com/petermono56-dev/engram" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO / TERMINAL -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">persistent memory · MCP-native · MIT</p>
+        <h1>Give your AI a memory<br /><span class="grad">you can actually read.</span></h1>
+        <p class="lede">
+          Most AI forgets you the moment a session ends. Engram fixes that with a folder of
+          typed Markdown files you own — plus a live MCP server so your agent recalls before it
+          acts and remembers after it learns. No vector database. No lock-in.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#start">Get started</a>
+          <a class="btn btn-ghost" href="https://github.com/petermono56-dev/engram" target="_blank" rel="noopener">Star on GitHub</a>
+        </div>
+        <ul class="hero-badges">
+          <li>◇ files over databases</li>
+          <li>◇ automatic priming</li>
+          <li>◇ git-versioned</li>
+        </ul>
+      </div>
+
+      <div class="terminal" id="terminal" role="region" aria-label="Interactive demo terminal">
+        <div class="term-bar">
+          <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+          <span class="term-title">engram — zsh</span>
+        </div>
+        <div class="term-body" id="termBody">
+          <div class="term-output" id="termOutput"></div>
+          <div class="term-line">
+            <span class="prompt">you@vault<span class="tilde">~</span> %</span>
+            <input id="termInput" class="term-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input" />
+            <span class="cursor" id="cursor">▊</span>
+          </div>
+        </div>
+        <p class="term-hint">try: <code>help</code> · <code>ls</code> · <code>recall</code> · <code>search pricing</code></p>
+      </div>
+    </section>
+
+    <!-- SUITE -->
+    <section id="suite" class="section">
+      <h2 class="section-h"><span class="hash">#</span> the suite</h2>
+      <p class="section-sub">Four pieces. Each stands on its own; together they're a memory OS.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="card-glyph">🗂️</div>
+          <h3>memory</h3>
+          <p>Typed Markdown vault — schema, templates, and the priming model. Works with any AI, no code.</p>
+          <code class="card-code">cp -r memory/templates ~/my-vault</code>
+        </article>
+        <article class="card featured">
+          <div class="card-glyph">⚡</div>
+          <h3>mcp server <span class="tag">the edge</span></h3>
+          <p>Zero-dependency MCP server that exposes the vault as live tools — recall, search, write, validate. This is what makes memory automatic.</p>
+          <code class="card-code">node mcp/src/index.mjs --vault ~/my-vault</code>
+        </article>
+        <article class="card">
+          <div class="card-glyph">🧭</div>
+          <h3>skills</h3>
+          <p>Original operator skill packs. Start with growth-fundamentals so GTM work reasons like a practitioner.</p>
+          <code class="card-code">cp -r skills/growth-fundamentals ~/.claude/skills</code>
+        </article>
+        <article class="card">
+          <div class="card-glyph">◈</div>
+          <h3>site</h3>
+          <p>This page. Self-contained, no build step — a terminal you can actually type in.</p>
+          <code class="card-code">open site/index.html</code>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMPARISON / HOW -->
+    <section id="how" class="section">
+      <h2 class="section-h"><span class="hash">#</span> why not just a vector database?</h2>
+      <p class="section-sub">Engram keeps everything plain files give you and adds the three things they always lack.</p>
+      <div class="compare">
+        <table>
+          <thead>
+            <tr><th>&nbsp;</th><th>freeform notes</th><th>vector DB</th><th class="me">engram</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>you own the data</td><td class="y">✓</td><td class="n">✕</td><td class="me y">✓</td></tr>
+            <tr><td>human-readable</td><td class="y">✓</td><td class="n">✕</td><td class="me y">✓</td></tr>
+            <tr><td>git-versioned</td><td class="y">✓</td><td class="n">✕</td><td class="me y">✓</td></tr>
+            <tr><td>retrieval is automatic</td><td class="n">✕</td><td class="y">✓</td><td class="me y">✓</td></tr>
+            <tr><td>typed &amp; validated</td><td class="n">✕</td><td class="w">~</td><td class="me y">✓</td></tr>
+            <tr><td>index stays fresh</td><td class="n">✕</td><td class="y">✓</td><td class="me y">✓</td></tr>
+            <tr><td>license</td><td class="w">non-comm.</td><td class="w">varies</td><td class="me y">MIT</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="principles">
+        <div class="pr"><span class="pr-n">01</span><p><b>Files over databases.</b> If you can't <code>cat</code> your memory, you don't own it.</p></div>
+        <div class="pr"><span class="pr-n">02</span><p><b>Retrieval must be automatic</b>, or it won't happen. The MCP server does the priming for you.</p></div>
+        <div class="pr"><span class="pr-n">03</span><p><b>One fact per file.</b> Small, linkable, mergeable, greppable.</p></div>
+        <div class="pr"><span class="pr-n">04</span><p><b>The index is generated</b>, never hand-maintained. A stale index lies.</p></div>
+        <div class="pr"><span class="pr-n">05</span><p><b>Structure where it pays</b>, prose where it doesn't. Typed frontmatter, free body.</p></div>
+      </div>
+    </section>
+
+    <!-- START -->
+    <section id="start" class="section">
+      <h2 class="section-h"><span class="hash">#</span> 60-second quickstart</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-n">1</span>
+          <div>
+            <h4>Clone &amp; make a vault</h4>
+            <pre><code>git clone https://github.com/petermono56-dev/engram
+cd engram
+cp -r memory/templates ~/my-vault</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-n">2</span>
+          <div>
+            <h4>Point an MCP client at it</h4>
+            <pre><code>claude mcp add engram -- \
+  node $(pwd)/mcp/src/index.mjs --vault ~/my-vault</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-n">3</span>
+          <div>
+            <h4>Just talk to your agent</h4>
+            <pre><code># "Remember we price on usage, not seats."   → memory_write
+# "What did we decide about pricing?"        → memory_search</code></pre>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn-primary big" href="https://github.com/petermono56-dev/engram" target="_blank" rel="noopener">Read the docs on GitHub ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <span class="brand-glyph">◈</span> engram · MIT © 2026
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/petermono56-dev/engram" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">back to top ↑</a>
+    </div>
+    <p class="footer-note">an engram is the physical trace a memory leaves in the brain. now your AI has one.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
